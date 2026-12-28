@@ -51,7 +51,8 @@ A workflow change was committed to add a schema-version-1 manifest and check its
 - [ ] Define lifecycle/threading/ownership/error contracts and capability discovery before freezing ABI v1.
 - [ ] Keep game APIs versioned independently from the Core ABI and bind them to verified Minecraft-build adapters.
 
-- [ ] Make discovery, validation, load, enable, disable, and unload outcomes visible as structured diagnostics.
+- [ ] CI-validate the new Bootstrap failure snapshot API and ModMenu bridge (MOD ID / failure stage / result code); then verify those diagnostics on-device.
+- [ ] Verify successful discovery, validation, load, enable, disable, and unload outcomes with HelloMod.
 - [ ] Test invalid manifests, missing executables, duplicate IDs, unsupported ABI, and missing dependencies.
 - [ ] Test dependency-first ordering and conflict handling.
 - [ ] Test rollback when one MOD in a startup batch fails.
