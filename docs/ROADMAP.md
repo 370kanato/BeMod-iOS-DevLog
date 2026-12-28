@@ -1,0 +1,93 @@
+# BeMod iOS — Engineering Roadmap
+
+Last updated: 2026-12-28
+
+## Product direction
+
+BeMod iOS is intended to become an approachable Minecraft Bedrock MOD launcher and manager for iOS—not merely a one-device experiment.
+
+The long-term experience should let a player prepare a supported Minecraft installation, import a compatible MOD package, review compatibility and dependencies, manage enabled MODs, and launch Minecraft with the selected set.
+
+MOD authors should eventually have an SDK, starter template, packaging tool, validation checks, and clear distribution guidance.
+
+## Phase 0 — Stable foundation
+
+- [x] Build Bootstrap framework in CI.
+- [x] Build built-in ModMenu framework in CI.
+- [x] Embed both into a separate unsigned IPA.
+- [x] Verify IPA ZIP integrity and framework presence.
+- [x] Verify Minecraft launches with the Mods button.
+- [x] Verify the in-game ModMenu opens.
+- [ ] Verify runtime counters against actual loaded MODs.
+- [ ] Verify activation selection is persisted and consumed on next launch.
+
+## Phase 1 — First native MOD execution
+
+- [x] Define a C ABI with registration descriptor and lifecycle callbacks.
+- [x] Add a diagnostic HelloMod implementation.
+- [ ] Ensure the HelloMod artifact includes a valid mod.json.
+- [ ] Validate the MOD ZIP with the same rules used by IPA packaging.
+- [ ] Embed HelloMod in a separate test IPA.
+- [ ] Confirm Bootstrap discovers the selected framework.
+- [ ] Confirm BIModGetRegistration resolves.
+- [ ] Confirm load and enable callbacks execute on-device.
+- [ ] Confirm HelloMod appears in ModMenu as active.
+- [ ] Confirm callback diagnostics can be read from the app sandbox.
+
+### Code-review finding (2026-12-28)
+
+The CI workflow builds HelloMod.framework, but its packaging step originally created only Info.plist and the executable. The IPA packager and EmbeddedModCatalog require mod.json, with mod.json.id matching CFBundleIdentifier.
+
+A workflow change was committed to add a schema-version-1 manifest and check its ID/version against Info.plist:
+
+- Commit: ec560ad1a422cd8d655082b5bd41b8acb12907f6
+- Change: add mod.json to the HelloMod build output.
+- Status: committed; CI result and device execution still pending.
+
+## Phase 2 — Reliable MOD lifecycle
+
+- [ ] Make discovery, validation, load, enable, disable, and unload outcomes visible as structured diagnostics.
+- [ ] Test invalid manifests, missing executables, duplicate IDs, unsupported ABI, and missing dependencies.
+- [ ] Test dependency-first ordering and conflict handling.
+- [ ] Test rollback when one MOD in a startup batch fails.
+- [ ] Ensure UI state claims a MOD is active only when Bootstrap confirms it.
+- [ ] Test app restart, device restart, and interrupted configuration writes.
+
+## Phase 3 — MOD package and import experience
+
+Proposed package format: .bemod (ZIP-based, versioned, and validated).
+
+Initial contents: mod.json, one iOS arm64 native MOD framework, optional resources, and optional documentation/license metadata.
+
+The importer must reject path traversal, symlinks, duplicate entries, oversized files, malformed manifests, ABI mismatches, and bundle-ID mismatches. It should stage installs and roll back on failure.
+
+The package format is planned, not yet a released or stable specification.
+
+## Phase 4 — Player-friendly launcher
+
+- [ ] MOD library with search and categories.
+- [ ] Import from Files and the share sheet.
+- [ ] Clear compatibility and dependency warnings.
+- [ ] One-tap enable/disable, applied on next launch where required.
+- [ ] Backup, restore, and safe removal.
+- [ ] Launch flow with actionable error messages.
+- [ ] Japanese-first onboarding.
+
+## Phase 5 — Developer ecosystem
+
+- [ ] Public ABI documentation and versioning policy.
+- [ ] Xcode starter project and sample MOD.
+- [ ] Build and package command-line tool.
+- [ ] Automated package validator.
+- [ ] Example MOD repository and contribution guide.
+- [ ] Reproducible release artifacts and checksums.
+- [ ] Distribution catalog after trust, review, and update policies exist.
+
+## Non-negotiable engineering rules
+
+- Distinguish verified, pending, and planned behavior.
+- UI visibility is not proof of native MOD execution.
+- Preserve the original Minecraft IPA and known-good builds.
+- Keep signing credentials and private keys out of source control and CI logs.
+- Native MODs are arbitrary executable code; packages need provenance, warnings, and user consent.
+- Test against a declared Minecraft/iOS matrix; do not promise universal compatibility.
