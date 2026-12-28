@@ -113,7 +113,12 @@ A follow-up code review found the packager held MOD IDs in a set before writing 
 
 - Deterministic-order fix commit: `9a6ab8f4e34989b1f0b1fa7d25fdaeef1bbd31a7`
 - Build guide commit: `1eb6bccda0eb82cd87c64454a894e98910f8f18b`
-- CI run #26: pending verification.
+- CI run #26: **success** (2026-12-28). Swift package tests, packager syntax validation, Bootstrap build/package, ModMenu build, and arm64 HelloMod build/manifest validation all passed. This is CI/build evidence only; it is not device-level HelloMod execution proof.
 - HelloMod on-device native execution: not verified.
 
 The IPA structure is a working prototype baseline, not a frozen release contract. Signing, code-signature sealing, runtime callbacks, gameplay API integration, and version compatibility remain open validation items.
+
+
+### Loader-first sequencing decision (2026-12-28)
+
+The project will stabilize and verify the native MOD loader before building gameplay features such as Fly. The decision and v1 freeze criteria are recorded in [ARCHITECTURE.md](ARCHITECTURE.md). The current IPA is a reproducible development baseline, not a frozen release contract. HelloMod is the loader conformance test; feature MOD work follows only after on-device lifecycle proof.
