@@ -2,6 +2,17 @@
 
 Last updated: 2026-12-28
 
+## Product architecture direction (2026-12-28)
+
+BeMod is intended as a general-purpose Bedrock iOS MOD development/runtime platform for third-party authors, not a launcher designed around one feature MOD. The capability scope includes debug/F3 overlays, HUD/UI, player, entity, world, block/item, rendering, culling, performance, audio, communication, resources, and developer tooling. These are target domains, not claims that Minecraft internals are already accessible.
+
+The implementation repository maintains the detailed drafts:
+- [Platform foundation](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/PLATFORM_FOUNDATION.md)
+- [API capability registry](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/API_CAPABILITY_REGISTRY.md)
+- [Loader and activation contract](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/BOOTSTRAP_AND_MOD_LOADER_SPEC.md)
+
+The ABI remains draft until the HelloMod lifecycle is verified on-device. The stable design must separate Core services, versioned capability APIs, Minecraft-build-specific adapters, and resource-only MODs from signed native Framework MODs.
+
 ## Components
 
 ### BedrockBootstrap.framework
@@ -28,6 +39,8 @@ The menu saves selections for the next launch. This is not a live code hot-toggl
 
 - The menu's visibility proves the UI integration path works; it does not prove that arbitrary native MOD code can execute.
 - The empty catalog state is expected until a compatible native MOD framework with a valid manifest is embedded and discovered.
+- HelloMod registration and lifecycle callbacks have not yet been verified on-device.
+- The current ModMenu model exposes active/inactive snapshots, but a structured failure registry is still needed to make Failed status truthful.
 - Framework discovery, dynamic loading, MOD initialization, callbacks, and unload/failure handling must be tested independently.
 - UIKit overlay behavior can be affected by Minecraft's rendering/window arrangement; current screenshot evidence confirms the menu opens on the tested device/build, not every device or game state.
 - No claim is made that all Minecraft versions or iOS versions are supported.
