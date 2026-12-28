@@ -38,6 +38,7 @@ The menu saves selections for the next launch. This is not a live code hot-toggl
 ## Current limitations
 
 - The menu's visibility proves the UI integration path works; it does not prove that arbitrary native MOD code can execute.
+- The implementation branch now has a draft Bootstrap failure snapshot API (MOD ID, failure stage, result code) and the Swift bridge renders those failures in ModMenu. CI and device validation are pending; this is not yet a verified runtime diagnostic feature.
 - The empty catalog state is expected until a compatible native MOD framework with a valid manifest is embedded and discovered.
 - HelloMod registration and lifecycle callbacks have not yet been verified on-device.
 - The current ModMenu model exposes active/inactive snapshots, but a structured failure registry is still needed to make Failed status truthful.
