@@ -52,3 +52,42 @@ For every milestone, record:
 - device model and OS version as reported by the tester;
 - exact UI/log evidence;
 - what remains unverified.
+
+## Architecture decision: stabilize the loader before feature MODs (2026-12-28)
+
+**Decision:** prioritize a dependable, testable native MOD loader contract before implementing gameplay features such as Fly. Keep the current BeMod IPA packaging path as a reproducible development baseline, but do not declare the IPA layout or native ABI frozen yet.
+
+This is the chosen sequence because a feature MOD is only useful if it can be discovered, validated, loaded, enabled, disabled, and diagnosed reliably. Building Fly first would risk testing a feature against an unstable or nonfunctional loading path.
+
+### What "loader first" means
+
+1. **Host/IPA baseline:** preserve the original Minecraft IPA; make packaging deterministic; verify embedded frameworks, load-order resource, arm64 architecture, install names, and signing/seal behavior. Keep base and test MOD IPAs separate.
+2. **Loader contract:** settle the manifest schema and ABI entry point/version negotiation; define dependency ordering, compatibility declarations, lifecycle semantics, error codes, and ownership/threading rules. Do not publish ABI v1 as stable until a real device MOD passes the complete lifecycle.
+3. **Runtime proof:** use HelloMod as the conformance test. Prove, on device, discovery → manifest validation → symbol resolution → load → enable → disable → unload, with structured logs and truthful UI states. A built artifact or visible menu is not runtime proof.
+4. **Reliability tests:** exercise malformed/oversized manifests, duplicate IDs, missing dependencies, unsupported ABI, invalid framework identity, startup rollback, repeated launch, and interrupted activation writes.
+5. **Feature MODs:** only after the loader gates pass, add real gameplay adapters and features such as Fly. A control must not appear functional unless it changes actual game behavior and can report failure honestly.
+6. **Import/management:** then implement the versioned .bemod package importer, staging/rollback, data/resource MOD support, and user-facing library. Native executable MODs remain subject to iOS signing and app-container constraints; do not promise arbitrary external framework loading from Files.
+
+### Freeze criteria
+
+The loader foundation may be called **v1-stable** only when all of these are evidenced:
+
+- A clean test IPA packages reproducibly from the documented source and preserves the input IPA.
+- SideStore-signed installation and launch succeed on the declared device/iOS/Minecraft version.
+- HelloMod is discovered and its registration symbol resolves in the Minecraft process.
+- Every lifecycle callback is observed in the expected order, with an explicit failure path tested.
+- ModMenu reflects Bootstrap-confirmed runtime state rather than inferring "active" from catalog presence or saved selection.
+- Dependency order, duplicate rejection, rollback, and restart persistence pass automated tests and a device smoke test.
+- ABI and manifest versions are documented, and compatibility claims are limited to tested versions.
+
+### Current status
+
+- Bootstrap + ModMenu embedded and menu opened on the user's device: **verified**.
+- Deterministic embedded startup load-order generation: **implemented; latest CI validation pending**.
+- HelloMod framework build and manifest: **implemented**.
+- HelloMod native load and lifecycle on device: **not verified**.
+- Gameplay API / Fly: **not implemented**.
+- IPA packaging format and ABI: **not frozen**.
+
+This is a deliberate loader-first strategy, not a pause on the product goal: BeMod remains a simple-to-use iOS Bedrock MOD launcher/manager with an extensible MOD ecosystem.
+
