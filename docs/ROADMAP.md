@@ -8,7 +8,9 @@ BeMod iOS is intended to become an approachable Minecraft Bedrock MOD launcher a
 
 The long-term experience should let a player prepare a supported Minecraft installation, import a compatible MOD package, review compatibility and dependencies, manage enabled MODs, and launch Minecraft with the selected set.
 
-MOD authors should eventually have an SDK, starter template, packaging tool, validation checks, and clear distribution guidance.
+BeMod is also a general-purpose MOD development platform: authors should be able to build debug overlays, HUD/UI, gameplay extensions, world/entity/block/item integrations, rendering and performance tools, resource packs, and other extensions through a versioned SDK rather than depending on one-off launcher changes. Detailed scope is tracked in the [platform foundation](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/PLATFORM_FOUNDATION.md) and [capability registry](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/API_CAPABILITY_REGISTRY.md).
+
+MOD authors should eventually have an SDK, starter template, packaging tool, validation checks, mock host, capability/permission declarations, and clear distribution guidance.
 
 ## Phase 0 — Stable foundation
 
@@ -18,8 +20,8 @@ MOD authors should eventually have an SDK, starter template, packaging tool, val
 - [x] Verify IPA ZIP integrity and framework presence.
 - [x] Verify Minecraft launches with the Mods button.
 - [x] Verify the in-game ModMenu opens.
-- [ ] Verify runtime counters against actual loaded MODs.
-- [ ] Verify activation selection is persisted and consumed on next launch.
+- [ ] Add structured per-MOD failure diagnostics (ID, stage, error code) and connect the ModMenu Failed state to real host data.
+- [ ] Verify activation selection is persisted and consumed on next launch using a real HelloMod.
 
 ## Phase 1 — First native MOD execution
 
@@ -45,6 +47,9 @@ A workflow change was committed to add a schema-version-1 manifest and check its
 - Status: committed; CI result and device execution still pending.
 
 ## Phase 2 — Reliable MOD lifecycle
+
+- [ ] Define lifecycle/threading/ownership/error contracts and capability discovery before freezing ABI v1.
+- [ ] Keep game APIs versioned independently from the Core ABI and bind them to verified Minecraft-build adapters.
 
 - [ ] Make discovery, validation, load, enable, disable, and unload outcomes visible as structured diagnostics.
 - [ ] Test invalid manifests, missing executables, duplicate IDs, unsupported ABI, and missing dependencies.
