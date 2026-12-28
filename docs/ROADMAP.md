@@ -104,3 +104,16 @@ The packager now writes a newline-delimited load-order resource using the valida
 - Device-level HelloMod load/callback proof: not yet performed.
 
 This fixes the packaging handoff only. It does not prove that the native MOD was loaded or that Minecraft gameplay APIs are available.
+
+### BeMod IPA packaging baseline and deterministic load order (2026-12-28)
+
+A build guide is now available at [BUILD-BEMOD-IPA.md](BUILD-BEMOD-IPA.md). It documents the CI artifacts, a-Shell packaging commands, signing boundary, install checks, app-container paths, and verified vs unverified behavior.
+
+A follow-up code review found the packager held MOD IDs in a set before writing the load-order file. Sets do not preserve the intended user-supplied order, and the validation compared a list to a set. This has been corrected: the packager now maintains an ordered ID list plus a separate set for duplicate detection, then verifies the output lines against the ordered list.
+
+- Deterministic-order fix commit: `9a6ab8f4e34989b1f0b1fa7d25fdaeef1bbd31a7`
+- Build guide commit: `1eb6bccda0eb82cd87c64454a894e98910f8f18b`
+- CI run #26: pending verification.
+- HelloMod on-device native execution: not verified.
+
+The IPA structure is a working prototype baseline, not a frozen release contract. Signing, code-signature sealing, runtime callbacks, gameplay API integration, and version compatibility remain open validation items.
