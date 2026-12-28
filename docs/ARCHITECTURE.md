@@ -7,6 +7,9 @@ Last updated: 2026-12-28
 BeMod is intended as a general-purpose Bedrock iOS MOD development/runtime platform for third-party authors, not a launcher designed around one feature MOD. The capability scope includes debug/F3 overlays, HUD/UI, player, entity, world, block/item, rendering, culling, performance, audio, communication, resources, and developer tooling. These are target domains, not claims that Minecraft internals are already accessible.
 
 The implementation repository maintains the detailed drafts:
+- [F3-style Debug MOD specification](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/F3_DEBUG_MOD_SPEC.md)
+- [Entity Culling / Performance MOD specification](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/PERFORMANCE_CULLING_MOD_SPEC.md)
+- [Native MOD developer guide](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/DEVELOPER_GUIDE.md)
 - [Platform foundation](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/PLATFORM_FOUNDATION.md)
 - [API capability registry](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/API_CAPABILITY_REGISTRY.md)
 - [Loader and activation contract](https://github.com/370kanato/Bedrock-iOS-ModLauncher/blob/rebuild/clean-official-ipa-pipeline-20261228/docs/BOOTSTRAP_AND_MOD_LOADER_SPEC.md)
@@ -38,7 +41,7 @@ The menu saves selections for the next launch. This is not a live code hot-toggl
 ## Current limitations
 
 - The menu's visibility proves the UI integration path works; it does not prove that arbitrary native MOD code can execute.
-- The implementation branch now has a draft Bootstrap failure snapshot API (MOD ID, failure stage, result code) and the Swift bridge renders those failures in ModMenu. CI and device validation are pending; this is not yet a verified runtime diagnostic feature.
+- The implementation branch now has a draft Bootstrap failure snapshot API (MOD ID, failure stage, result code) and the Swift bridge renders those failures in ModMenu. The implementation was included in component CI run #35 (in progress at the time of this update); device validation is still pending. This is not yet a verified runtime diagnostic feature.
 - The empty catalog state is expected until a compatible native MOD framework with a valid manifest is embedded and discovered.
 - HelloMod registration and lifecycle callbacks have not yet been verified on-device.
 - The current ModMenu model exposes active/inactive snapshots, but a structured failure registry is still needed to make Failed status truthful.
