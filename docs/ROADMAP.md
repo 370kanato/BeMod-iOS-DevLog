@@ -25,7 +25,7 @@ MOD authors should eventually have an SDK, starter template, packaging tool, val
 
 - [x] Define a C ABI with registration descriptor and lifecycle callbacks.
 - [x] Add a diagnostic HelloMod implementation.
-- [ ] Ensure the HelloMod artifact includes a valid mod.json.
+- [x] Ensure the HelloMod artifact includes a valid mod.json.
 - [ ] Validate the MOD ZIP with the same rules used by IPA packaging.
 - [ ] Embed HelloMod in a separate test IPA.
 - [ ] Confirm Bootstrap discovers the selected framework.
@@ -91,3 +91,16 @@ The package format is planned, not yet a released or stable specification.
 - Keep signing credentials and private keys out of source control and CI logs.
 - Native MODs are arbitrary executable code; packages need provenance, warnings, and user consent.
 - Test against a declared Minecraft/iOS matrix; do not promise universal compatibility.
+
+### Startup load-order packaging correction (2026-12-28)
+
+A source review found that the IPA packager accepted optional `--mod-framework-zip` inputs and embedded their Frameworks, but did not write the immutable `BedrockIOSMods/load-order.txt` resource that the Bootstrap startup scanner expects. That meant a packaged HelloMod could appear in the ModMenu catalog without being selected for startup loading.
+
+The packager now writes a newline-delimited load-order resource using the validated MOD framework argument order and verifies the exact resource bytes in the output IPA. It refuses to overwrite an existing resource. The original IPA remains untouched.
+
+- Packager fix commit: `1f2068bba410d015b2cd8dbca1e127d95195f880`
+- CI syntax validation added to the HelloMod workflow.
+- CI run #25: pending at the time of this update.
+- Device-level HelloMod load/callback proof: not yet performed.
+
+This fixes the packaging handoff only. It does not prove that the native MOD was loaded or that Minecraft gameplay APIs are available.
