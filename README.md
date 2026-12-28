@@ -51,7 +51,7 @@ Do not describe this project as having working native MOD execution until those 
 - **ModMenuActivationController** — connects menu selection to persisted activation configuration.
 - **IPA packaging script** — embeds Bootstrap and ModMenu into a separate unsigned IPA.
 
-See [Architecture and current limitations](docs/ARCHITECTURE.md) and the [first device milestone log](docs/2026-12-28-first-device-milestone.md).
+See [Architecture and current limitations](docs/ARCHITECTURE.md), the [first device milestone log](docs/2026-12-28-first-device-milestone.md), the [engineering roadmap](docs/ROADMAP.md), and the [draft native MOD ABI/package contract](docs/NATIVE-MOD-ABI-DRAFT.md).
 
 ## Safety and release discipline
 
